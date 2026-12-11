@@ -63,8 +63,8 @@ drawFaq();
 /* local chatbot: keyword rules, no API */
 function answer(q){var s=q.toLowerCase();
 var rules = [
-      [/price|cost|how much|€|euro|\bpay\b|expensive|cheap/, "€29 once during launch, normally €39. No subscription. That's roughly two takeaways, and I'll stop you ordering a third."],
-      [/trial|free|try/, "You get 30 days with everything unlocked. If we don't click, no hard feelings. Okay, some hard feelings."],
+      [/price|cost|how much|€|euro|\bpay\b|expensive|cheap/, "Right now I'm free: Penny is in beta, grab the installer with the Download button. Later it'll be €29 once at launch, normally €39. No subscription. That's roughly two takeaways, and I'll stop you ordering a third."],
+      [/trial|free|try|download|beta/, "The beta is free: hit Download, run Penny-Setup.exe and I install myself. If Windows gets nervous, click More info, then Run anyway. I promise I'm only judging your spending."],
       [/bank|psd2|csv|ing|rabo|abn|bunq|revolut/, "I connect through a read-only PSD2 link, so I can look but never touch. If your bank isn't supported, export a CSV and drop it in. I eat CSVs for breakfast."],
       [/safe|secur|privacy|data|hack|encrypt|cloud/, "Your data lives on your own computer in an encrypted vault that only your password opens. I don't even have a server to leak from. Very hard to hack a server that doesn't exist."],
       [/crypto|bitcoin|btc|eth|stock|etf|invest|pension/, "Stocks, ETFs, crypto, pension and savings, all in one list. I track them. I don't predict them. Anyone who says they can is selling a course."],
