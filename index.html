@@ -5,354 +5,368 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Penny — the money app that talks back</title>
 <meta name="description" content="Penny is a Windows money app that sorts your transactions, tracks savings and investments, and talks to you on Telegram or WhatsApp. Your data stays on your computer.">
+<meta property="og:title" content="Penny — the money app that talks back">
+<meta property="og:description" content="Sorts your transactions, grows your savings pots and texts you on Telegram or WhatsApp. Local and encrypted.">
+<meta name="theme-color" content="#F6F5F0">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
-<style>
-body{margin:0;background:#F6F5F0}
-a{color:#0B7A53}a:hover{color:#075C3E}
-@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes row{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
-@keyframes chip{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
-@keyframes grow{from{transform:scaleX(0)}}
-@keyframes draw{from{stroke-dashoffset:600}}
-@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
-@keyframes dot{0%,80%,100%{opacity:.25}40%{opacity:1}}
-.in{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
-.row{animation:row .5s cubic-bezier(.2,.7,.2,1) both}
-.chip{animation:chip .45s cubic-bezier(.2,.7,.2,1) both}
-.gx{transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.7,.2,1) both}
-.ln{stroke-dasharray:600;animation:draw 2.2s ease-out both}
-.dt{animation:dot 1.2s infinite}
-.lift{transition:transform .25s,box-shadow .25s}.lift:hover{transform:translateY(-4px);box-shadow:0 18px 40px -24px rgba(20,22,26,.35)}
-.coin:hover{animation:wob .5s}
-.cmp{border-collapse:separate;border-spacing:0;overflow:clip}.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
-@supports (animation-timeline:view()){.rv{animation:up linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
-</style>
-<style>html{scroll-behavior:smooth}</style>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #15171B; background: #F6F5F0; overflow-x: hidden">
-
-<!-- NAV -->
-<div style="max-width: 1200px; margin: 0 auto; padding: 22px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
-<a href="#top" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #15171B">
-<svg class="coin" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#F4B740"></circle><circle cx="17" cy="17" r="12.5" fill="none" stroke="#C98A0B" stroke-width="1.4"></circle><circle cx="13" cy="15" r="1.6" fill="#5A3E04"></circle><circle cx="21" cy="15" r="1.6" fill="#5A3E04"></circle><path d="M12.5 19.5q4.5 4 9 0" stroke="#5A3E04" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
-<span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 24px; letter-spacing: -0.02em">penny</span>
-</a>
-<div style="display: flex; flex-wrap: wrap; gap: 26px; align-items: center; font-size: 15px; font-weight: 500">
-<a href="#how" style="color: #3C4049; text-decoration: none">How it works</a>
-<a href="#features" style="color: #3C4049; text-decoration: none">Features</a>
-<a href="#security" style="color: #3C4049; text-decoration: none">Security</a>
-<a href="#pricing" style="color: #3C4049; text-decoration: none">Pricing</a>
-<a href="#faq" style="color: #3C4049; text-decoration: none">FAQ</a>
-<a href="https://github.com/mikeey77/penny-releases/releases/latest/download/Penny-Setup.exe" style="background: #15171B; color: #FFFFFF; text-decoration: none; padding: 12px 18px; border-radius: 10px">Download beta</a>
-</div>
-</div>
-
-<!-- HERO -->
-<div id="top" style="max-width: 1200px; margin: 0 auto; padding: 48px 24px 72px">
-<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-end">
-<h1 class="in" style="flex: 1 1 620px; min-width: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(48px, 7.4vw, 104px); line-height: .95; letter-spacing: -0.045em; margin: 0">Penny reads your bank statements so you don't have to.</h1>
-<div class="in" style="flex: 1 1 300px; min-width: 0; animation-delay: .15s">
-<p style="font-size: 18px; line-height: 1.6; color: #474C55; margin: 0">A Windows app that pulls in your transactions, sorts them, tracks your savings and investments, and texts you on Telegram or WhatsApp when something's up. Your data never leaves your computer.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px">
-<a href="https://github.com/mikeey77/penny-releases/releases/latest/download/Penny-Setup.exe" class="lift" style="background: #0B7A53; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 15px 22px; border-radius: 12px">Download free beta for Windows</a>
-<a href="#how" style="color: #15171B; font-weight: 600; padding: 15px 8px; text-decoration: underline; text-underline-offset: 4px">How it works</a>
-</div>
-</div>
-</div>
-
-<!-- app window mock -->
-<div class="in" style="margin-top: 56px; background: #FFFFFF; border: 1px solid #E2E1DA; border-radius: 16px; box-shadow: 0 50px 90px -50px rgba(20,22,26,.35); overflow: hidden; animation-delay: .3s">
-<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid #ECEBE5; background: #FBFAF7">
-<span style="font-size: 13px; color: #5C616B; font-weight: 500">Penny</span><span style="flex: 1"></span><span style="font-size: 12px; color: #5C616B; font-family: 'JetBrains Mono', monospace">— ▢ ✕</span>
-</div>
-<div style="display: flex; flex-wrap: wrap">
-<div style="flex: 0 1 200px; padding: 20px 16px; border-right: 1px solid #ECEBE5; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: #474C55">
-<div style="background: #EAF4EF; color: #075C3E; font-weight: 600; padding: 9px 12px; border-radius: 8px">Overview</div>
-<div style="padding: 9px 12px">Transactions</div><div style="padding: 9px 12px">Pots</div><div style="padding: 9px 12px">Investments</div><div style="padding: 9px 12px">Trackers</div><div style="padding: 9px 12px">Forecast</div><div style="padding: 9px 12px">Settings</div>
-</div>
-<div style="flex: 999 1 520px; min-width: 0; padding: 24px; display: flex; flex-wrap: wrap; gap: 24px">
-<div style="flex: 2 1 380px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">Just imported</span><span style="font-size: 13px; color: #5C616B; font-family: 'JetBrains Mono', monospace">ING · 6 new</span></div>
-<div style="margin-top: 12px; display: flex; flex-direction: column">
-<div id="txList" style="display: flex; flex-direction: column"></div>
-
-
-
-
-
-
-</div>
-</div>
-<div style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<div style="background: #15171B; color: #FFFFFF; border-radius: 14px; padding: 18px">
-<div style="font-size: 13px; color: #A9AEB6">Safe to spend until payday</div>
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 38px; margin-top: 4px">€412</div>
-<div style="font-size: 13px; color: #9EE6C4; margin-top: 4px">€13.70 a day · 30 days</div>
-</div>
-<div style="border: 1px solid #ECEBE5; border-radius: 14px; padding: 16px; display: flex; gap: 12px; align-items: flex-start">
-<svg width="28" height="28" viewBox="0 0 34 34" aria-hidden="true" style="flex: none"><circle cx="17" cy="17" r="16" fill="#F4B740"></circle><circle cx="13" cy="15" r="1.6" fill="#5A3E04"></circle><circle cx="21" cy="15" r="1.6" fill="#5A3E04"></circle><path d="M12.5 19.5q4.5 4 9 0" stroke="#5A3E04" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
-<div style="font-size: 14px; line-height: 1.45; color: #2B2F36">Third takeaway this week. No judgement. Okay, a little judgement.</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<!-- SPEC STRIP -->
-<div style="border-top: 1px solid #E2E1DA; border-bottom: 1px solid #E2E1DA">
-<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))">
-<div style="padding: 22px 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C616B">RUNS ON</div><div style="font-weight: 600; margin-top: 6px">Windows, plus phone &amp; iPad on wifi</div></div>
-<div style="padding: 22px 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C616B">BANKS</div><div style="font-weight: 600; margin-top: 6px">PSD2 bank link, or any CSV</div></div>
-<div style="padding: 22px 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C616B">SPEAKS</div><div style="font-weight: 600; margin-top: 6px">11 languages</div></div>
-<div style="padding: 22px 0"><div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5C616B">COSTS</div><div style="font-weight: 600; margin-top: 6px">€29 once. No subscription.</div></div>
-</div>
-</div>
-
-<!-- HOW IT WORKS -->
-<div id="how" style="max-width: 1200px; margin: 0 auto; padding: 120px 24px 40px">
-<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B7A53">01 — HOW IT WORKS</div>
-<h2 class="rv" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em; margin: 14px 0 0; max-width: 760px">Set up in about five minutes. Then mostly forget about it.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0; margin-top: 56px; border-top: 2px solid #15171B">
-<div class="rv" style="padding: 28px 28px 0 0">
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; color: #0B7A53">1</div>
-<h3 style="font-size: 20px; margin: 8px 0 0">Install &amp; lock it</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #474C55; margin: 10px 0 0">Run the installer. Penny opens empty and walks you through a short setup: pick your language, set a password. That password locks your encrypted vault.</p>
-</div>
-<div class="rv" style="padding: 28px 28px 0 0">
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; color: #0B7A53">2</div>
-<h3 style="font-size: 20px; margin: 8px 0 0">Connect your bank</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #474C55; margin: 10px 0 0">Link your bank with a read-only PSD2 connection. Bank not supported? Export a CSV and drop it in. Penny sorts everything into categories automatically.</p>
-</div>
-<div class="rv" style="padding: 28px 28px 0 0">
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; color: #0B7A53">3</div>
-<h3 style="font-size: 20px; margin: 8px 0 0">Let Penny keep watch</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #474C55; margin: 10px 0 0">Set up pots and goals, add your investments, and connect Telegram or WhatsApp. From then on Penny checks in, warns you and answers questions.</p>
-</div>
-</div>
-</div>
-
-<!-- FEATURES BENTO -->
-<div id="features" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 40px">
-<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B7A53">02 — WHAT'S INSIDE</div>
-<h2 class="rv" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em; margin: 14px 0 0; max-width: 760px">Not another pie chart of your spending.</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-top: 48px">
-
-<div class="rv lift" style="background: #FFFFFF; border: 1px solid #E2E1DA; border-radius: 20px; padding: 28px">
-<h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; margin: 0">Savings pots</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #474C55; margin: 8px 0 22px">Split your money into goals. Penny tells you how much to put aside each month to make it on time.</p>
-<div style="display: flex; flex-direction: column; gap: 16px">
-<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Japan trip</span><span style="font-family: 'JetBrains Mono', monospace; color: #474C55">€1,640 / €2,500</span></div><div style="height: 8px; background: #EFEEE8; border-radius: 8px; margin-top: 8px"><div class="gx" style="width: 66%; height: 8px; background: #0B7A53; border-radius: 8px"></div></div><div style="font-size: 12px; color: #5C616B; margin-top: 6px">€143/month to make it by June</div></div>
-<div><div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 600">Emergency fund</span><span style="font-family: 'JetBrains Mono', monospace; color: #474C55">€2,900 / €3,000</span></div><div style="height: 8px; background: #EFEEE8; border-radius: 8px; margin-top: 8px"><div class="gx" style="width: 96%; height: 8px; background: #F4B740; border-radius: 8px; animation-delay: .2s"></div></div><div style="font-size: 12px; color: #5C616B; margin-top: 6px">Almost there. Don't touch it.</div></div>
-</div>
-</div>
-
-<div class="rv lift" style="background: #FFFFFF; border: 1px solid #E2E1DA; border-radius: 20px; padding: 28px">
-<h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; margin: 0">Investments &amp; crypto</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #474C55; margin: 8px 0 18px">Stocks, ETFs, crypto, pension and savings accounts in one list. Add anything else by hand.</p>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #EFEEE8; font-size: 14px"><span>World ETF</span><span style="font-family: 'JetBrains Mono', monospace">€3,120 <span style="color: #0B7A53">+4.1%</span></span></div>
-<div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #EFEEE8; font-size: 14px"><span>Bitcoin</span><span style="font-family: 'JetBrains Mono', monospace">€860 <span style="color: #B42318">−2.3%</span></span></div>
-<div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #EFEEE8; font-size: 14px"><span>Pension</span><span style="font-family: 'JetBrains Mono', monospace">€5,400</span></div>
-<div style="display: flex; justify-content: space-between; padding: 11px 0; font-size: 14px"><span>Grandma's coin jar</span><span style="font-family: 'JetBrains Mono', monospace">€37</span></div>
-</div>
-</div>
-
-<div class="rv lift" style="background: #FFFFFF; border: 1px solid #E2E1DA; border-radius: 20px; padding: 28px">
-<h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; margin: 0">Trackers</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #474C55; margin: 8px 0 18px">Subscriptions, bills and habits, found in your transactions automatically. Including the ones you forgot about.</p>
-<div style="display: flex; flex-direction: column">
-<div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #EFEEE8; font-size: 14px"><span>Spotify</span><span style="color: #5C616B">renews in 3 days · €11.99</span></div>
-<div style="display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #EFEEE8; font-size: 14px"><span>Gym</span><span style="color: #5C616B">visited 2× this month · €29</span></div>
-<div style="display: flex; justify-content: space-between; padding: 11px 0; font-size: 14px"><span>That app you tried once</span><span style="color: #B42318; font-weight: 600">€4.99 · cancel?</span></div>
-</div>
-</div>
-
-<div class="rv lift" style="background: #FFFFFF; border: 1px solid #E2E1DA; border-radius: 20px; padding: 28px">
-<h3 style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 26px; margin: 0">Forecasts</h3>
-<p style="font-size: 15px; line-height: 1.6; color: #474C55; margin: 8px 0 14px">Penny looks at your fixed costs and habits and shows where your balance is heading, before payday surprises you.</p>
-<svg viewBox="0 0 320 120" style="width: 100%; height: auto" role="img" aria-label="Balance line that dips before payday and rises after">
-<line x1="0" y1="100" x2="320" y2="100" stroke="#EFEEE8"></line>
-<path class="ln" d="M0 30 L40 42 L80 50 L120 66 L160 80" fill="none" stroke="#0B7A53" stroke-width="3" stroke-linecap="round"></path>
-<path d="M160 80 L200 92 L220 96 L230 34 L270 44 L320 56" fill="none" stroke="#0B7A53" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" opacity=".55"></path>
-<circle cx="160" cy="80" r="5" fill="#0B7A53"></circle>
-<text x="166" y="72" font-size="11" fill="#474C55" font-family="Inter">today</text>
-<text x="234" y="26" font-size="11" fill="#474C55" font-family="Inter">payday</text>
+<div id="progress" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="coin" viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="#F4B740"/><circle cx="17" cy="17" r="12.5" fill="none" stroke="#C98A0B" stroke-width="1.4"/><circle cx="13" cy="15" r="1.6" fill="#5A3E04"/><circle cx="21" cy="15" r="1.6" fill="#5A3E04"/><path d="M12.5 19.5q4.5 4 9 0" stroke="#5A3E04" stroke-width="1.6" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-5-5m5 5l5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></symbol>
 </svg>
+
+<nav class="top" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Penny home"><svg class="coin" width="34" height="34" aria-hidden="true"><use href="#coin"/></svg><b>penny</b></a>
+    <div class="navlinks">
+      <a href="#film">Watch</a>
+      <a href="#features">Features</a>
+      <a href="#calculator">Calculator</a>
+      <a href="#security">Security</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-dark dl" href="#" style="min-height:44px;padding:11px 16px">Download beta</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 class="in-load">Penny reads your bank statements <span class="mark">so you don't</span> have to.</h1>
+      <div class="hero-side in-load" style="animation-delay:.15s">
+        <p>A Windows app that pulls in your transactions, sorts them, tracks your savings and investments, and texts you on Telegram or WhatsApp when something's up. Your data never leaves your computer.</p>
+        <div class="cta-row">
+          <a class="btn btn-green dl" href="#"><svg width="18" height="18" aria-hidden="true"><use href="#dl"/></svg>Download free beta</a>
+          <a class="btn btn-ghost" href="#film">Watch the 30-second tour</a>
+        </div>
+        <div class="beta-note">Windows 10 / 11 · Free while in beta · No account needed</div>
+      </div>
+    </div>
+
+    <div class="stage in-load" style="animation-delay:.3s" id="stage">
+      <div class="toasts" id="toasts" aria-live="polite"></div>
+      <div class="window" id="window">
+        <div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span style="margin-left:8px">Penny</span></div>
+        <div class="win-body">
+          <div class="side"><span class="on">Overview</span><span>Transactions</span><span>Pots</span><span>Investments</span><span>Trackers</span><span>Forecast</span><span>Settings</span></div>
+          <div class="main">
+            <div class="tx-col">
+              <div class="tx-head"><b style="font-weight:600">Just imported</b><span class="mono" style="font-size:13px;color:var(--mute)">ING · 6 new</span></div>
+              <div id="txList" style="margin-top:12px"></div>
+            </div>
+            <div class="stack">
+              <div class="safe"><small>Safe to spend until payday</small><div class="big">€<span data-count="412">0</span></div><div class="sub">€13.70 a day · 30 days</div></div>
+              <div class="quip"><svg width="28" height="28" style="flex:none" aria-hidden="true"><use href="#coin"/></svg><div id="quip">Third takeaway this week. No judgement. Okay, a little judgement.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="specs">
+  <div class="wrap">
+    <div class="spec"><small>RUNS ON</small><div>Windows, plus phone &amp; iPad on wifi</div></div>
+    <div class="spec"><small>BANKS</small><div>PSD2 bank link, or any CSV</div></div>
+    <div class="spec"><small>SPEAKS</small><div>11 languages</div></div>
+    <div class="spec"><small>COSTS</small><div>Free beta · later €29 once</div></div>
+  </div>
 </div>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 16px">
-<div class="rv" style="background: #EAF4EF; border-radius: 20px; padding: 24px"><div style="font-weight: 600">Phone &amp; iPad</div><div style="font-size: 14px; line-height: 1.55; color: #3C4049; margin-top: 6px">Open Penny in your browser on any device on your home wifi.</div></div>
-<div class="rv" style="background: #FDF1D6; border-radius: 20px; padding: 24px"><div style="font-weight: 600">11 languages</div><div style="font-size: 14px; line-height: 1.55; color: #3C4049; margin-top: 6px">English, Dutch and the 10 most spoken languages. Switch any time.</div></div>
-<div class="rv" style="background: #ECEAF6; border-radius: 20px; padding: 24px"><div style="font-weight: 600">Updates itself</div><div style="font-size: 14px; line-height: 1.55; color: #3C4049; margin-top: 6px">New features install automatically. You don't have to do anything.</div></div>
-</div>
-</div>
+
+<!-- FILM -->
+<section class="sec" id="film">
+  <div class="wrap">
+    <div class="label rv">01 — THE 30-SECOND TOUR</div>
+    <h2 class="h2 rv d1">From messy bank export to a calm Tuesday.</h2>
+    <div class="film rv d2" id="filmBox">
+      <div class="screen" id="screen" role="region" aria-label="Penny product tour animation">
+        <div class="scene s-import" data-cap="Drop in your bank export">
+          <div class="s-import">
+            <div class="file"><b>CSV</b>bank-export<br>march.csv</div>
+            <div class="drop">
+              <div class="lab">Drop your bank export here</div>
+              <div class="rw" style="animation-delay:1.9s"><span>Albert Heijn</span><span class="mono">−€42.18</span></div>
+              <div class="rw" style="animation-delay:2.1s"><span>Salary</span><span class="mono" style="color:var(--mint)">+€1,860.00</span></div>
+              <div class="rw" style="animation-delay:2.3s"><span>Thuisbezorgd</span><span class="mono">−€23.40</span></div>
+              <div class="rw" style="animation-delay:2.5s"><span>Spotify</span><span class="mono">−€11.99</span></div>
+              <div class="rw" style="animation-delay:2.7s"><span>Rent</span><span class="mono">−€725.00</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="scene s-sort" data-cap="Penny sorts every euro">
+          <div class="card">
+            <div class="rw"><span class="n">Albert Heijn</span><span class="chip" style="background:#EAF4EF;color:#075C3E;animation-delay:.5s">Groceries</span></div>
+            <div class="rw"><span class="n">Salary</span><span class="chip" style="background:#E8EEFB;color:#1E3A8A;animation-delay:.9s">Income</span></div>
+            <div class="rw"><span class="n">Thuisbezorgd</span><span class="chip" style="background:#FDF1D6;color:#6B4A05;animation-delay:1.3s">Takeaway</span></div>
+            <div class="rw"><span class="n">Spotify</span><span class="chip" style="background:#ECEAF6;color:#4C3D8F;animation-delay:1.7s">Subscriptions</span></div>
+            <div class="rw" style="border:0"><span class="n">Rent</span><span class="chip" style="background:#FBEAEA;color:#8F1D1D;animation-delay:2.1s">Rent</span></div>
+          </div>
+          <div class="sorted">100% sorted</div>
+        </div>
+        <div class="scene s-pots" data-cap="Your goals fill up while you live your life">
+          <div class="drop-coin"></div>
+          <div class="pot"><div class="jar" style="--h:66%"><i></i></div><b>Japan trip</b><small>€1,640 / €2,500</small></div>
+          <div class="pot"><div class="jar" style="--h:96%"><i></i></div><b>Emergency</b><small>€2,900 / €3,000</small></div>
+          <div class="pot"><div class="jar" style="--h:38%"><i></i></div><b>New laptop</b><small>€456 / €1,200</small></div>
+        </div>
+        <div class="scene s-forecast" data-cap="See payday coming before it arrives">
+          <div class="card fc">
+            <div class="fc-top"><div><small>Safe to spend until payday</small><div class="big">€<span class="fcnum">412</span></div></div><small>€13.70 a day</small></div>
+            <svg viewBox="0 0 600 200" aria-hidden="true">
+              <line x1="0" y1="170" x2="600" y2="170" stroke="#EFEEE8" stroke-width="2"/>
+              <path class="ln" d="M0 40 L80 58 L160 70 L240 96 L300 118" fill="none" stroke="#0B7A53" stroke-width="5" stroke-linecap="round"/>
+              <path class="proj" d="M300 118 L380 140 L420 150 L440 50 L520 66 L600 82" fill="none" stroke="#0B7A53" stroke-width="5" stroke-dasharray="10 10" stroke-linecap="round" opacity=".5"/>
+              <circle class="proj" cx="300" cy="118" r="9" fill="#0B7A53"/>
+              <text class="proj" x="310" y="104" font-size="18" fill="#474C55" font-family="Inter">today</text>
+              <text class="proj" x="446" y="38" font-size="18" fill="#474C55" font-family="Inter">payday</text>
+            </svg>
+          </div>
+        </div>
+        <div class="scene s-chat" data-cap="And it texts you. With opinions.">
+          <div class="phone">
+            <div class="b p" style="animation-delay:.4s">Weekly report: €214 spent. Takeaway €58. Noted.</div>
+            <div class="b u" style="animation-delay:1.6s">can I afford concert tickets? €85</div>
+            <div class="b p" style="animation-delay:2.8s">Yes. After rent you still have €340. Taking it from your Fun pot?</div>
+            <div class="b u" style="animation-delay:3.9s">do it</div>
+            <div class="b p" style="animation-delay:4.6s">Done. Scream the lyrics for me.</div>
+          </div>
+          <div class="side-copy"><b>Telegram &amp; WhatsApp</b><small>Daily check-ins, warnings before bills, straight answers.</small></div>
+        </div>
+        <div class="scene s-end" data-cap="">
+          <div class="logo">penny<span>.</span></div>
+          <small>Free beta for Windows. Your data stays on your PC.</small>
+        </div>
+        <div class="cap" aria-live="polite"><span class="num" id="capNum">01</span><span class="txt" id="capTxt"></span></div>
+        <button class="bigplay" id="bigplay" aria-label="Play tour"><svg width="34" height="34" aria-hidden="true"><use href="#play"/></svg></button>
+      </div>
+      <div class="controls">
+        <button class="pp" id="pp" aria-label="Play"><svg width="20" height="20" aria-hidden="true"><use href="#play"/></svg></button>
+        <div class="chapters" id="chapters"></div>
+        <div class="timecode" id="tc">0:00 / 0:30</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="label rv">02 — HOW IT WORKS</div>
+    <h2 class="h2 rv d1">Set up in about five minutes. Then mostly forget about it.</h2>
+    <div class="steps rv" id="steps">
+      <div class="step"><div class="n">1</div><h3>Install &amp; lock it</h3><p>Run the installer. Penny opens empty and walks you through a short setup: pick your language, set a PIN. That PIN locks your encrypted vault.</p></div>
+      <div class="step"><div class="n">2</div><h3>Connect your bank</h3><p>Link your bank with a read-only PSD2 connection. Bank not supported? Export a CSV, CAMT.053 or MT940 and drop it in. Penny sorts everything automatically.</p></div>
+      <div class="step"><div class="n">3</div><h3>Let Penny keep watch</h3><p>Set up pots and goals, add your investments, and connect Telegram or WhatsApp. From then on Penny checks in, warns you and answers questions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="sec" id="features">
+  <div class="wrap">
+    <div class="label rv">03 — WHAT'S INSIDE</div>
+    <h2 class="h2 rv d1">Not another pie chart of your spending. Go on, click things.</h2>
+    <div class="grid">
+      <div class="card-w rv">
+        <h3>Savings pots</h3>
+        <p>Split your money into goals. Penny tells you how much to put aside each month to make it on time.</p>
+        <div id="pots"></div>
+        <div class="mini-btns"><button class="mini" data-add="0">+ €50 to Japan</button><button class="mini" data-add="2">+ €50 to Laptop</button><button class="mini" id="potReset">Reset</button></div>
+      </div>
+      <div class="card-w rv d1">
+        <h3>Subscription hunter</h3>
+        <p>Penny finds recurring payments in your transactions. Cancel the ones you forgot about and watch the year add up.</p>
+        <div id="subs"></div>
+        <div class="saved"><span style="font-size:14px;color:#6B4A05;font-weight:600">You'd save per year</span><b>€<span id="savedNum">0</span></b></div>
+      </div>
+      <div class="card-w rv">
+        <h3>Investments &amp; crypto</h3>
+        <p>Stocks, ETFs, crypto, pension and savings accounts in one list. Live prices; only the ticker leaves your PC, never your amounts.</p>
+        <div class="list" id="invest"></div>
+      </div>
+      <div class="card-w rv d1">
+        <h3>Receipts &amp; trackers</h3>
+        <p>Snap a receipt in the app, on WhatsApp or Telegram and it lands with the right transaction. Track anything else you like.</p>
+        <div class="list">
+          <div class="li"><span>Coffee on the go</span><span class="m">9 this month</span></div>
+          <div class="li"><span>No-spend days</span><span class="m up">6 days in a row</span></div>
+          <div class="li"><span>Fuel</span><span class="m">412 km · €61</span></div>
+          <div class="li"><span>Year in review</span><span class="m">ready in December</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="small-cards">
+      <div class="sc rv" style="background:var(--mint-bg)"><b>Phone &amp; iPad</b><p>Open Penny in your browser on any device on your home wifi.</p></div>
+      <div class="sc rv d1" style="background:var(--gold-bg)"><b>Daily backups</b><p>An encrypted copy every day, plus an optional extra backup to a USB stick.</p></div>
+      <div class="sc rv d2" style="background:#ECEAF6"><b>Updates itself</b><p>New versions install with one click. You don't have to do anything.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALCULATOR -->
+<section class="sec" id="calculator">
+  <div class="wrap">
+    <div class="label rv">04 — TRY PENNY'S MATH</div>
+    <h2 class="h2 rv d1">How much can you actually spend today?</h2>
+    <p class="lead rv d2">This is the number Penny shows on day one. Drag the sliders with your own numbers. Nothing is sent anywhere.</p>
+    <div class="calc rv">
+      <div class="calc-in">
+        <div class="field"><label for="cBal">Balance right now <output id="oBal"></output></label><input type="range" id="cBal" min="0" max="5000" step="10" value="1600"></div>
+        <div class="field"><label for="cFix">Bills still to pay before payday <output id="oFix"></output></label><input type="range" id="cFix" min="0" max="3000" step="10" value="820"></div>
+        <div class="field"><label for="cBuf">Buffer you never want to touch <output id="oBuf"></output></label><input type="range" id="cBuf" min="0" max="1500" step="10" value="300"></div>
+        <div class="field"><label for="cDays">Days until payday <output id="oDays"></output></label><input type="range" id="cDays" min="1" max="31" step="1" value="18"></div>
+      </div>
+      <div class="calc-out">
+        <div>
+          <small>Safe to spend per day</small>
+          <div class="big">€<span id="perDay">0</span></div>
+          <div class="per" id="perTotal"></div>
+        </div>
+        <div>
+          <div class="meter" aria-hidden="true"><i id="mFix" style="background:#E5484D"></i><i id="mBuf" style="background:var(--gold)"></i><i id="mFree" style="background:var(--mint)"></i></div>
+          <div class="legend"><span style="--c:#E5484D">Bills</span><span style="--c:var(--gold)">Buffer</span><span style="--c:var(--mint)">Free to spend</span></div>
+        </div>
+        <div class="say"><svg width="30" height="30" style="flex:none" aria-hidden="true"><use href="#coin"/></svg><div id="say"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ASSISTANT -->
-<div style="max-width: 1200px; margin: 0 auto; padding: 100px 24px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
-<div class="rv" style="flex: 1 1 420px; min-width: 0">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B7A53">03 — TELEGRAM &amp; WHATSAPP</div>
-<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em; margin: 14px 0 0">A money friend in your pocket. A slightly cheeky one.</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #474C55; margin: 20px 0 0">Connect Penny to Telegram or WhatsApp and it messages you a daily or weekly summary, warns you before a bill hits, and answers in plain language. Things you can send it:</p>
-<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 13px">
-<span style="border: 1px solid #D6D5CE; border-radius: 8px; padding: 8px 12px">how am I doing?</span>
-<span style="border: 1px solid #D6D5CE; border-radius: 8px; padding: 8px 12px">can I afford €85?</span>
-<span style="border: 1px solid #D6D5CE; border-radius: 8px; padding: 8px 12px">move €50 to Japan trip</span>
-<span style="border: 1px solid #D6D5CE; border-radius: 8px; padding: 8px 12px">what did I spend on food?</span>
-<span style="border: 1px solid #D6D5CE; border-radius: 8px; padding: 8px 12px">weekly report</span>
-</div>
-</div>
-<div class="rv" style="flex: 1 1 400px; min-width: 0; background: #15171B; border-radius: 28px; padding: 22px; min-height: 500px; box-sizing: border-box; display: flex; flex-direction: column">
-<div style="display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #2A2E35">
-<svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#F4B740"></circle><circle cx="13" cy="15" r="1.6" fill="#5A3E04"></circle><circle cx="21" cy="15" r="1.6" fill="#5A3E04"></circle><path d="M12.5 19.5q4.5 4 9 0" stroke="#5A3E04" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
-<div><div style="color: #FFFFFF; font-weight: 600">Penny</div><div style="color: #9EE6C4; font-size: 13px">online · judging gently</div></div>
-</div>
-<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding-top: 18px; justify-content: flex-end">
-<div id="demoChat" style="display: flex; flex-direction: column; gap: 10px"></div>
+<section class="wrap" id="assistant">
+  <div class="assist">
+    <div class="copy rv">
+      <div class="label">05 — TELEGRAM &amp; WHATSAPP</div>
+      <h2 class="h2">A money friend in your pocket. A slightly cheeky one.</h2>
+      <p class="lead">Connect Penny to Telegram or WhatsApp and it messages you a daily or weekly summary, warns you before a bill hits, and answers in plain language. Tap a message to send it:</p>
+      <div class="cmds" id="cmds"></div>
+    </div>
+    <div class="phone-big rv d1">
+      <div class="ph-head"><svg width="38" height="38" aria-hidden="true"><use href="#coin"/></svg><div><div>Penny</div><div>online · judging gently</div></div></div>
+      <div class="ph-log" id="phLog"></div>
+    </div>
+  </div>
+</section>
 
-
-
-
-
-</div>
-</div>
-</div>
+<!-- LANGUAGES -->
+<section class="sec" id="languages" style="padding-top:40px">
+  <div class="wrap">
+    <div class="label rv">06 — 11 LANGUAGES</div>
+    <h2 class="h2 rv d1">Penny is judgemental about spending in eleven languages.</h2>
+    <div class="langs rv" id="langs" role="tablist" aria-label="Choose a language"></div>
+    <div class="hello rv"><svg width="56" height="56" style="flex:none" aria-hidden="true"><use href="#coin"/></svg><p id="hello"></p></div>
+  </div>
+</section>
 
 <!-- SECURITY -->
-<div id="security" style="background: #0F1713; color: #FFFFFF; padding: 110px 24px">
-<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 56px">
-<div class="rv" style="flex: 1 1 380px; min-width: 0">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #9EE6C4">04 — SECURITY</div>
-<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em; margin: 14px 0 0">We'd rather not have your data. So we don't.</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #B9C4BE; margin: 20px 0 0">Most money apps keep your transactions on their servers. Penny keeps them on your computer.</p>
-</div>
-<div style="flex: 1 1 480px; min-width: 0; display: flex; flex-direction: column">
-<div class="rv" style="display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid #26332C"><span style="font-family: 'JetBrains Mono', monospace; color: #F4B740; width: 36px; flex: none">01</span><div><div style="font-weight: 600; font-size: 18px">Stored on your device</div><div style="color: #B9C4BE; line-height: 1.6; margin-top: 4px">Transactions, pots and investments live in a file on your PC, not in a cloud.</div></div></div>
-<div class="rv" style="display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid #26332C"><span style="font-family: 'JetBrains Mono', monospace; color: #F4B740; width: 36px; flex: none">02</span><div><div style="font-weight: 600; font-size: 18px">Encrypted vault</div><div style="color: #B9C4BE; line-height: 1.6; margin-top: 4px">That file is encrypted and opens only with your password.</div></div></div>
-<div class="rv" style="display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid #26332C"><span style="font-family: 'JetBrains Mono', monospace; color: #F4B740; width: 36px; flex: none">03</span><div><div style="font-weight: 600; font-size: 18px">Read-only bank access</div><div style="color: #B9C4BE; line-height: 1.6; margin-top: 4px">The PSD2 link can see your transactions. It can't move a single cent.</div></div></div>
-<div class="rv" style="display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid #26332C; border-bottom: 1px solid #26332C"><span style="font-family: 'JetBrains Mono', monospace; color: #F4B740; width: 36px; flex: none">04</span><div><div style="font-weight: 600; font-size: 18px">The bot is optional</div><div style="color: #B9C4BE; line-height: 1.6; margin-top: 4px">Telegram and WhatsApp are off until you switch them on. You decide what Penny may tell you there.</div></div></div>
-</div>
-</div>
-</div>
+<section class="dark" id="security" style="margin-top:120px">
+  <div class="wrap sec-grid">
+    <div class="rv">
+      <div class="label">07 — SECURITY</div>
+      <h2 class="h2">We'd rather not have your data. So we don't.</h2>
+      <p class="lead">Most money apps keep your transactions on their servers. Penny keeps them on your computer, locked with your PIN.</p>
+      <div class="vault">
+        <label for="vIn">TYPE SOMETHING PRIVATE</label>
+        <input type="text" id="vIn" value="Rent €725 · Salary €1,860 · Japan pot €1,640" autocomplete="off">
+        <div class="cipher" id="cipher" aria-live="polite"></div>
+        <div class="vault-row"><small>Illustration of what an encrypted file looks like without your PIN.</small><button class="lockbtn" id="vLock">Unlock with PIN</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="pt rv"><span class="k">01</span><div><b>Stored on your device</b><p>Transactions, pots and investments live in one file on your PC, not in a cloud.</p></div></div>
+      <div class="pt rv d1"><span class="k">02</span><div><b>AES-256 encrypted vault</b><p>The key comes from your PIN and is never stored. After 5 wrong attempts you have to wait.</p></div></div>
+      <div class="pt rv d2"><span class="k">03</span><div><b>Read-only bank access</b><p>The PSD2 link can see your transactions. It can't move a single cent.</p></div></div>
+      <div class="pt rv d3"><span class="k">04</span><div><b>Only this PC by default</b><p>Wifi access for your phone is off until you switch it on. The chat bots only answer the chat you pair with a one-time code.</p></div></div>
+    </div>
+  </div>
+</section>
 
-<!-- COMPARISON -->
-<div style="max-width: 1200px; margin: 0 auto; padding: 110px 24px 40px">
-<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B7A53">05 — COMPARED</div>
-<h2 class="rv" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em; margin: 14px 0 40px; max-width: 760px">Why not just use a spreadsheet?</h2>
-<div class="rv" style="overflow-x: auto">
-<table class="cmp" style="width: 100%; min-width: 640px; font-size: 15px; background: #FFFFFF; border: 1px solid #E2E1DA; border-radius: 16px">
-<thead><tr>
-<th scope="col" style="width: 34%; text-align: left; padding: 18px 20px; border-bottom: 1px solid #E2E1DA; font-weight: 600; color: #5C616B"><br></th>
-<th scope="col" style="width: 17%; text-align: center; padding: 18px 12px; border-bottom: 1px solid #E2E1DA; background: #EAF4EF; color: #075C3E; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px">Penny</th>
-<th scope="col" style="width: 16%; text-align: center; padding: 18px 12px; border-bottom: 1px solid #E2E1DA; font-weight: 600">Bank app</th>
-<th scope="col" style="width: 16%; text-align: center; padding: 18px 12px; border-bottom: 1px solid #E2E1DA; font-weight: 600">Spreadsheet</th>
-<th scope="col" style="width: 17%; text-align: center; padding: 18px 12px; border-bottom: 1px solid #E2E1DA; font-weight: 600">Budget app subscription</th>
-</tr></thead>
-<tbody>
-<tr><th scope="row" style="text-align: left; padding: 15px 20px; border-bottom: 1px solid #EFEEE8; font-weight: 500">Sorts transactions for you</th><td style="text-align: center; border-bottom: 1px solid #EFEEE8; background: #F4FAF7; color: #0B7A53; font-weight: 700">✓</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #5C616B">Partly</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #0B7A53; font-weight: 700">✓</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 15px 20px; border-bottom: 1px solid #EFEEE8; font-weight: 500">All your banks in one place</th><td style="text-align: center; border-bottom: 1px solid #EFEEE8; background: #F4FAF7; color: #0B7A53; font-weight: 700">✓</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #5C616B">By hand</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #0B7A53; font-weight: 700">✓</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 15px 20px; border-bottom: 1px solid #EFEEE8; font-weight: 500">Investments &amp; crypto</th><td style="text-align: center; border-bottom: 1px solid #EFEEE8; background: #F4FAF7; color: #0B7A53; font-weight: 700">✓</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #5C616B">By hand</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #5C616B">Sometimes</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 15px 20px; border-bottom: 1px solid #EFEEE8; font-weight: 500">Chat assistant on Telegram / WhatsApp</th><td style="text-align: center; border-bottom: 1px solid #EFEEE8; background: #F4FAF7; color: #0B7A53; font-weight: 700">✓</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 15px 20px; border-bottom: 1px solid #EFEEE8; font-weight: 500">Data stays on your computer</th><td style="text-align: center; border-bottom: 1px solid #EFEEE8; background: #F4FAF7; color: #0B7A53; font-weight: 700">✓</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #0B7A53; font-weight: 700">✓</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #8A8F97">–</td></tr>
-<tr><th scope="row" style="text-align: left; padding: 15px 20px; border-bottom: 1px solid #EFEEE8; font-weight: 500">Price</th><td style="text-align: center; border-bottom: 1px solid #EFEEE8; background: #F4FAF7; color: #075C3E; font-weight: 700">€29 once</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #5C616B">Free</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #5C616B">Free + your weekends</td><td style="text-align: center; border-bottom: 1px solid #EFEEE8; color: #5C616B">Monthly, forever</td></tr>
-</tbody>
-</table>
-</div>
-</div>
+<!-- COMPARE -->
+<section class="sec">
+  <div class="wrap">
+    <div class="label rv">08 — COMPARED</div>
+    <h2 class="h2 rv d1">Why not just use a spreadsheet?</h2>
+    <div class="tablewrap rv">
+      <table class="cmp">
+        <thead><tr><th scope="col" style="width:34%"><span class="sr" style="position:absolute;left:-9999px">Feature</span></th><th scope="col" class="me" style="width:17%">Penny</th><th scope="col" style="width:16%">Bank app</th><th scope="col" style="width:16%">Spreadsheet</th><th scope="col" style="width:17%">Budget app subscription</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Sorts transactions for you</th><td class="me y">✓</td><td class="mid">Partly</td><td class="no">–</td><td class="y">✓</td></tr>
+          <tr><th scope="row">All your banks in one place</th><td class="me y">✓</td><td class="no">–</td><td class="mid">By hand</td><td class="y">✓</td></tr>
+          <tr><th scope="row">Investments &amp; crypto</th><td class="me y">✓</td><td class="no">–</td><td class="mid">By hand</td><td class="mid">Sometimes</td></tr>
+          <tr><th scope="row">Chat assistant on Telegram / WhatsApp</th><td class="me y">✓</td><td class="no">–</td><td class="no">–</td><td class="no">–</td></tr>
+          <tr><th scope="row">Data stays on your computer</th><td class="me y">✓</td><td class="no">–</td><td class="y">✓</td><td class="no">–</td></tr>
+          <tr><th scope="row">Price</th><td class="me" style="color:var(--green-d);font-weight:700">Free beta</td><td class="mid">Free</td><td class="mid">Free + your weekends</td><td class="mid">Monthly, forever</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
 <!-- PRICING -->
-<div id="pricing" style="max-width: 1200px; margin: 0 auto; padding: 100px 24px 40px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
-<div class="rv" style="flex: 1 1 380px; min-width: 0">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B7A53">06 — PRICING</div>
-<h2 style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.03em; margin: 14px 0 0">One price. Less than two takeaways.</h2>
-<p style="font-size: 17px; line-height: 1.6; color: #474C55; margin: 20px 0 0">Try the full app for 30 days. If Penny's not for you, just stop using it. No card needed to start.</p>
-<div style="margin-top: 28px; border-top: 1px solid #E2E1DA">
-<div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #E2E1DA; font-size: 15px"><span style="color: #5C616B">System</span><span style="font-weight: 500">Windows 10 or 11</span></div>
-<div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #E2E1DA; font-size: 15px"><span style="color: #5C616B">Other devices</span><span style="font-weight: 500">Browser, same wifi</span></div>
-<div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid #E2E1DA; font-size: 15px"><span style="color: #5C616B">Updates</span><span style="font-weight: 500">Automatic, included</span></div>
-</div>
-</div>
-<div class="rv" style="flex: 1 1 400px; min-width: 0; background: #15171B; color: #FFFFFF; border-radius: 24px; padding: 36px">
-<div style="display: flex; justify-content: space-between; align-items: center"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800">penny</span><span style="background: #F4B740; color: #3D2A02; font-size: 13px; font-weight: 600; padding: 6px 12px; border-radius: 8px">Launch price</span></div>
-<div style="display: flex; align-items: baseline; gap: 12px; margin-top: 22px"><span style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 72px; font-weight: 800; letter-spacing: -0.03em">€29</span><span style="font-size: 22px; color: #8D939C; text-decoration: line-through">€39</span><span style="color: #C3C7CE">one-time</span></div>
-<div style="display: flex; flex-direction: column; gap: 12px; margin-top: 22px; font-size: 15px; color: #E3E5E8">
-<div id="perkList" style="display: contents"></div>
-
-
-</div>
-<a href="https://github.com/mikeey77/penny-releases/releases/latest/download/Penny-Setup.exe" class="lift" style="display: block; text-align: center; background: #9EE6C4; color: #0F1713; text-decoration: none; font-weight: 700; font-size: 16px; padding: 17px; border-radius: 12px; margin-top: 30px">Download free beta</a>
-<p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #A9AEB6; text-align: center">Free while Penny is in beta. Windows may show a SmartScreen warning because the installer is new: click <b>More info</b> → <b>Run anyway</b>.</p>
-</div>
-</div>
+<section class="sec" id="pricing">
+  <div class="wrap price">
+    <div class="rv">
+      <div class="label">09 — PRICING</div>
+      <h2 class="h2">Free while in beta. Later: one price, forever.</h2>
+      <p class="lead">Help shape Penny and use everything for free during the beta. After launch Penny costs €29 once (normally €39). No subscription.</p>
+      <div class="kv">
+        <div><span>System</span><b>Windows 10 or 11</b></div>
+        <div><span>Other devices</span><b>Browser, same wifi</b></div>
+        <div><span>Updates</span><b>One click, included</b></div>
+      </div>
+    </div>
+    <div class="pcard rv d1">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-family:var(--display);font-size:24px;font-weight:800">penny</b><span class="badge">Beta</span></div>
+      <div class="pr"><b>€0</b><s>€39</s><span style="color:#C3C7CE">during beta</span></div>
+      <ul id="perks"></ul>
+      <a class="btn btn-mint dl" href="#" style="width:100%;margin-top:28px"><svg width="18" height="18" aria-hidden="true"><use href="#dl"/></svg>Download free beta</a>
+      <p class="note">Windows may show a SmartScreen warning because the installer is new: click <b>More info</b> → <b>Run anyway</b>.</p>
+    </div>
+  </div>
+</section>
 
 <!-- FAQ -->
-<div id="faq" style="max-width: 860px; margin: 0 auto; padding: 100px 24px 110px">
-<div class="rv" style="font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #0B7A53">07 — FAQ</div>
-<h2 class="rv" style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(34px, 4vw, 52px); letter-spacing: -0.03em; margin: 14px 0 28px">Things people ask</h2>
-<div id="faqList"></div>
+<section class="faq" id="faq">
+  <div class="label rv">10 — FAQ</div>
+  <h2 class="h2 rv d1" style="margin-bottom:28px">Things people ask</h2>
+  <div id="faqList"></div>
+</section>
+</main>
 
-
-
-
-
-</div>
-
-<!-- FOOTER -->
-<div style="background: #15171B; color: #C3C7CE">
-<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 40px">
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(56px, 12vw, 180px); line-height: .85; letter-spacing: -0.05em; color: #FFFFFF">penny<span style="color: #F4B740">.</span></div>
-<div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; margin-top: 40px; font-size: 14px">
-<span>Your money, on your computer.</span>
-<div style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#features" style="color: #C3C7CE">Features</a><a href="#security" style="color: #C3C7CE">Security</a><a href="#pricing" style="color: #C3C7CE">Pricing</a><span>[YOUR CONTACT EMAIL]</span></div>
-<span>© 2026 Penny</span>
-</div>
-</div>
-</div>
+<footer>
+  <div class="wrap">
+    <div class="wordmark">penny<span>.</span></div>
+    <div class="foot">
+      <span>Your money, on your computer. Made in the Netherlands.</span>
+      <span style="display:flex;flex-wrap:wrap;gap:24px"><a href="#features">Features</a><a href="#security">Security</a><a href="#pricing">Pricing</a><a class="dl" href="#">Download</a></span>
+      <span>© 2026 Penny</span>
+    </div>
+  </div>
+</footer>
 
 <!-- CHATBOT -->
-<div style="position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; align-items: flex-end; gap: 12px">
-<div id="botPanel" role="dialog" aria-label="Chat with Penny" hidden style="width: min(380px, calc(100vw - 40px)); height: min(540px, calc(100vh - 120px)); background: #FFFFFF; border: 1px solid #E2E1DA; border-radius: 20px; box-shadow: 0 30px 70px -30px rgba(20,22,26,.45); flex-direction: column; overflow: hidden; transform-origin: bottom right">
-<div style="background: #15171B; color: #FFFFFF; padding: 14px 16px; display: flex; align-items: center; gap: 10px">
-<svg width="32" height="32" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#F4B740"></circle><circle cx="13" cy="15" r="1.6" fill="#5A3E04"></circle><circle cx="21" cy="15" r="1.6" fill="#5A3E04"></circle><path d="M12.5 19.5q4.5 4 9 0" stroke="#5A3E04" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg>
-<div style="flex: 1"><div style="font-weight: 600">Ask Penny</div><div style="font-size: 12px; color: #9EE6C4">a coin with opinions</div></div>
-<button id="botClose" aria-label="Close chat" style="background: none; border: 0; color: #FFFFFF; font-size: 22px; width: 44px; height: 44px; cursor: pointer">×</button>
-</div>
-<div id="botLog" style="flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column-reverse; gap: 10px; background: #FBFAF7"></div>
-<div id="botChips" style="display: flex; gap: 6px; padding: 10px 12px 0; overflow-x: auto; background: #FFFFFF"></div>
-<form id="botForm" style="display: flex; gap: 8px; padding: 10px 12px 12px; background: #FFFFFF; margin: 0">
-<input id="botInput" aria-label="Message Penny" placeholder="Ask about price, banks, safety…" autocomplete="off" style="flex: 1; min-width: 0; border: 1px solid #D6D5CE; border-radius: 12px; padding: 12px 14px; font: 15px Inter, sans-serif; color: #15171B; outline-color: #0B7A53">
-<button type="submit" aria-label="Send" style="width: 46px; height: 46px; border: 0; border-radius: 12px; background: #0B7A53; color: #FFFFFF; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
-</form>
-</div>
-<button id="botToggle" class="lift" aria-label="Ask Penny" style="display: flex; align-items: center; gap: 10px; background: #15171B; color: #FFFFFF; border: 0; border-radius: 999px; padding: 10px 18px 10px 10px; font: 600 15px Inter, sans-serif; cursor: pointer; box-shadow: 0 16px 36px -16px rgba(20,22,26,.6)">
-<svg class="coin" width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#F4B740"></circle><circle cx="13" cy="15" r="1.6" fill="#5A3E04"></circle><circle cx="21" cy="15" r="1.6" fill="#5A3E04"></circle><path d="M12.5 19.5q4.5 4 9 0" stroke="#5A3E04" stroke-width="1.6" fill="none" stroke-linecap="round"></path></svg><span id="botLabel">Ask Penny</span></button>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<div class="bot">
+  <div class="bot-panel" id="botPanel" role="dialog" aria-label="Chat with Penny" hidden>
+    <div class="bot-head"><svg width="32" height="32" aria-hidden="true"><use href="#coin"/></svg><div style="flex:1"><div style="font-weight:600">Ask Penny</div><div style="font-size:12px;color:var(--mint)">a coin with opinions</div></div><button class="x2" id="botClose" aria-label="Close chat">×</button></div>
+    <div class="bot-log" id="botLog"></div>
+    <div class="bot-chips" id="botChips"></div>
+    <form class="bot-form" id="botForm"><input id="botInput" aria-label="Message Penny" placeholder="Ask about price, banks, safety…" autocomplete="off"><button type="submit" aria-label="Send"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+  </div>
+  <button class="bot-toggle" id="botToggle"><svg class="coin" width="34" height="34" aria-hidden="true"><use href="#coin"/></svg><span id="botLabel">Ask Penny</span></button>
 </div>
 
-</div>
 <script src="app.js"></script>
 </body>
 </html>
